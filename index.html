@@ -337,7 +337,7 @@ footer.sec{padding-bottom:120px}
 <script>
 {
 // ---- settings: change these ----
-const INVITE_URL = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://claude.ai/artifact/KQ9H37MRttGen3BXgc4Dni';  // the link guests open
+const INVITE_URL = /(github\.io|vercel\.app)$/.test(location.hostname) ? location.origin + location.pathname : 'https://claude.ai/artifact/KQ9H37MRttGen3BXgc4Dni';  // the link guests open
 const COUPLE_WHATSAPP = '';   // the couple's number for confirmations, e.g. '355691234567' (empty = guest picks a contact)
 const WEDDING = new Date(2027, 5, 12, 17, 30, 0);
 
