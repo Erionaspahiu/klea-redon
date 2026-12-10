@@ -13,7 +13,7 @@
    PICTURE: the real envelope photo full height; the seal cracks, the flap folds back, the letter slides out
    COLOUR and TYPE: olive paper, forest green night, ivory ink; Mrs Saint Delafield script, Cinzel caps, Cormorant Garamond
    LAYOUT: one object on one screen, then a single scrolling column: night timeline, dinner frame, dress code, stay, reply */
-:root{color-scheme:dark;--olive:#5b6331;--night:#16241c;--night2:#2c3b30;--ivory:#ebe5d3;--soft:#a9ae9b;--faint:rgba(235,229,211,.22);--line:rgba(235,229,211,.16)}
+:root{color-scheme:light;--olive:#5e6220;--night:#fdfcf8;--night2:#f4f3e8;--ivory:#4f541a;--soft:#767a3e;--faint:rgba(94,98,32,.35);--line:rgba(94,98,32,.2)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 html{overflow-x:hidden}
@@ -28,7 +28,7 @@ body.lock{overflow:hidden}
 .env>div{position:absolute;inset:0}
 .inside{background:radial-gradient(circle at 50% 40%,#3f4622,#2b3017);overflow:hidden}
 .inside::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(190,200,140,.16) 1.2px,transparent 1.6px) 0 0/14px 14px,radial-gradient(circle,rgba(190,200,140,.1) 3px,transparent 3.5px) 7px 7px/14px 14px}
-.env>.letter{inset:auto;left:9%;width:82%;top:17%;height:72%;background:var(--night);box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;padding-top:9cqw;text-align:center;will-change:transform}
+.env>.letter{inset:auto;left:9%;width:82%;top:17%;height:72%;background:var(--night);color:var(--ivory);box-shadow:0 6px 24px rgba(30,32,8,.4);display:flex;flex-direction:column;align-items:center;padding-top:9cqw;text-align:center;will-change:transform}
 .letter::before,.fly::before{content:"";position:absolute;inset:3cqw;border:1px solid var(--faint);outline:1px solid var(--faint);outline-offset:-2.2cqw;pointer-events:none}
 .letter small{font:400 2.6cqw/1 Cinzel,serif;letter-spacing:.3em;color:var(--soft)}
 .letter b{font:400 15cqw/1.15 "Mrs Saint Delafield",cursive;margin-top:3cqw;font-weight:400}
@@ -67,7 +67,7 @@ body.lock{overflow:hidden}
 @keyframes write{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes glow{50%{opacity:.45}}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
-.fly{position:fixed;z-index:4;background:var(--night);box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;text-align:center;container-type:inline-size;padding-top:11cqw;overflow:hidden}
+.fly{position:fixed;z-index:4;background:var(--night);color:var(--ivory);box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;text-align:center;container-type:inline-size;padding-top:11cqw;overflow:hidden}
 .fly::before{inset:3.66cqw;outline-offset:-2.7cqw}
 .fly small{font:400 3.17cqw/1 Cinzel,serif;letter-spacing:.3em;color:var(--soft)}
 .fly b{font:400 18.3cqw/1.15 "Mrs Saint Delafield",cursive;margin-top:3.66cqw;font-weight:400}
@@ -92,7 +92,7 @@ body.lock{overflow:hidden}
 @keyframes shine{0%{left:-60%}35%,100%{left:140%}}
 
 /* ---------- the letter (site) ---------- */
-.site{position:fixed;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;background-color:var(--night);background-image:radial-gradient(circle,rgba(235,229,211,.5) .8px,transparent 1.2px),radial-gradient(circle,rgba(235,229,211,.28) .7px,transparent 1.1px);background-size:97px 113px,61px 71px;background-position:13px 29px,40px 7px;}
+.site{position:fixed;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;background-color:var(--night);background-image:radial-gradient(circle,rgba(94,98,32,.22) .8px,transparent 1.2px),radial-gradient(circle,rgba(94,98,32,.13) .7px,transparent 1.1px);background-size:97px 113px,61px 71px;background-position:13px 29px,40px 7px;}
 .site[hidden]{display:none}
 .sec{padding:clamp(56px,10vw,96px) 22px;text-align:center}
 .sec.alt{background-color:var(--night2)}
@@ -107,14 +107,14 @@ body.lock{overflow:hidden}
 .count b{display:block;font:400 clamp(30px,8vw,42px)/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
 .count span{font:400 11px/1.8 Cinzel,serif;letter-spacing:.2em;color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid var(--faint);background:transparent;color:var(--ivory);font:500 12.5px/1 Cinzel,serif;letter-spacing:.22em;text-decoration:none;cursor:pointer;transition:background .3s}
-.btn:hover{background:rgba(235,229,211,.08)}
-.btn.fill{background:var(--ivory);color:var(--night);border-color:var(--ivory)}
-.btn.fill:hover{background:#fff}
+.btn:hover{background:rgba(94,98,32,.07)}
+.btn.fill{background:var(--olive);color:#fdfcf8;border-color:var(--olive)}
+.btn.fill:hover{background:#4f541a}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
 .btn svg{width:18px;height:18px;flex:none}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
 /* lace divider */
-.lace{height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='46' viewBox='0 0 48 46'%3E%3Cg fill='none' stroke='%23ebe5d3' stroke-width='1.1'%3E%3Cpath d='M0 8h48M0 12h48' stroke-opacity='.55'/%3E%3Cpath d='M0 12c0 14 10 22 24 22S48 26 48 12' stroke-opacity='.8'/%3E%3Cpath d='M6 12c0 9 8 15 18 15s18-6 18-15' stroke-opacity='.5'/%3E%3Ccircle cx='24' cy='19' r='4' stroke-opacity='.8'/%3E%3Ccircle cx='24' cy='19' r='1.3' fill='%23ebe5d3'/%3E%3Cpath d='M24 34v5M21 41a3 3 0 1 0 6 0 3 3 0 1 0-6 0' stroke-opacity='.7'/%3E%3Cpath d='M10 15l4 5M38 15l-4 5M2 4h4M14 4h4M26 4h4M38 4h4' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") center top/48px 46px repeat-x;opacity:.85}
+.lace{height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='46' viewBox='0 0 48 46'%3E%3Cg fill='none' stroke='%235e6220' stroke-width='1.1'%3E%3Cpath d='M0 8h48M0 12h48' stroke-opacity='.55'/%3E%3Cpath d='M0 12c0 14 10 22 24 22S48 26 48 12' stroke-opacity='.8'/%3E%3Cpath d='M6 12c0 9 8 15 18 15s18-6 18-15' stroke-opacity='.5'/%3E%3Ccircle cx='24' cy='19' r='4' stroke-opacity='.8'/%3E%3Ccircle cx='24' cy='19' r='1.3' fill='%235e6220'/%3E%3Cpath d='M24 34v5M21 41a3 3 0 1 0 6 0 3 3 0 1 0-6 0' stroke-opacity='.7'/%3E%3Cpath d='M10 15l4 5M38 15l-4 5M2 4h4M14 4h4M26 4h4M38 4h4' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") center top/48px 46px repeat-x;opacity:.85}
 /* timeline */
 .tl{position:relative;list-style:none;margin:44px auto 0;padding:0;max-width:520px}
 .tl::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:var(--line)}
@@ -122,7 +122,7 @@ body.lock{overflow:hidden}
 .tl .dot{grid-column:2;justify-self:center;width:11px;height:11px;border-radius:50%;border:1px solid var(--ivory);background:var(--night)}
 .tl li:first-child .dot{background:var(--ivory)}
 .tl .tx{text-align:left;grid-column:3;grid-row:1}
-.tl .ill{grid-column:1;grid-row:1;justify-self:end;width:min(120px,100%);color:#d8d2bf}
+.tl .ill{grid-column:1;grid-row:1;justify-self:end;width:min(120px,100%);color:#5e6220}
 .tl li:nth-child(even) .tx{grid-column:1;text-align:right}
 .tl li:nth-child(even) .ill{grid-column:3;justify-self:start}
 .tl time{font:400 12px/1.4 Cinzel,serif;letter-spacing:.2em;color:var(--soft)}
@@ -164,21 +164,21 @@ body.lock{overflow:hidden}
 /* rsvp */
 form{display:grid;gap:18px;max-width:440px;margin:34px auto 0;text-align:left}
 label{display:grid;gap:7px;font:400 11.5px/1.4 Cinzel,serif;letter-spacing:.2em;color:var(--soft)}
-input,select,textarea{font:17px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:0;color:var(--ivory);background:rgba(10,20,14,.55);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:48px;width:100%}
-input::placeholder,textarea::placeholder{color:rgba(235,229,211,.4)}
+input,select,textarea{font:17px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:0;color:var(--ivory);background:#fff;border:1px solid var(--faint);border-radius:0;padding:12px 14px;min-height:48px;width:100%}
+input::placeholder,textarea::placeholder{color:rgba(94,98,32,.45)}
 select option{background:var(--night);color:var(--ivory)}
 textarea{min-height:90px;resize:vertical}
 .ch{display:flex;flex-wrap:wrap;gap:10px}
 .ch label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1px solid var(--line);font:400 17px/1 "Cormorant Garamond",serif;letter-spacing:0;color:var(--ivory);cursor:pointer}
-.ch input{min-height:0;width:17px;height:17px;accent-color:#d8d2bf}
-.err{color:#e6b8a8;font-style:italic;margin:0;min-height:1.4em}
+.ch input{min-height:0;width:17px;height:17px;accent-color:#5e6220}
+.err{color:#9a4a2a;font-style:italic;margin:0;min-height:1.4em}
 .done{display:none;max-width:440px;margin:30px auto 0}
 .done.on{display:block}
-.done pre{white-space:pre-wrap;text-align:left;font:17px/1.5 "Cormorant Garamond",serif;background:rgba(10,20,14,.55);border:1px solid var(--line);padding:16px;margin:16px 0}
+.done pre{white-space:pre-wrap;text-align:left;font:17px/1.5 "Cormorant Garamond",serif;background:#fff;border:1px solid var(--line);padding:16px;margin:16px 0}
 footer.sec{padding-bottom:110px}
 .tools{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:14px;z-index:6;display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .6s}
 .tools.on{opacity:1;pointer-events:auto}
-.tools a,.tools button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--faint);background:rgba(22,36,28,.85);color:var(--ivory);cursor:pointer;backdrop-filter:blur(6px)}
+.tools a,.tools button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--faint);background:rgba(253,252,248,.92);color:var(--olive);cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(60,64,20,.18)}
 .tools svg{width:19px;height:19px}
 @media (max-width:560px){
 .sec{padding-left:18px;padding-right:18px}
@@ -395,7 +395,7 @@ function frame(now){
     if (q.y > CH + 40 || q.x < -80 || q.x > CW + 80){ P.splice(k, 1); continue; }
     ctx.save(); ctx.globalAlpha = q.a; ctx.translate(q.x, q.y); ctx.rotate(q.r);
     ctx.scale(1, .3 + .7 * Math.abs(Math.cos(q.f)));
-    ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
+    ctx.shadowColor = 'rgba(60,64,20,.28)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
     ctx.drawImage(q.sp, -q.s / 2, -q.s * .62, q.s, q.s * 1.25);
     ctx.restore();
   }
