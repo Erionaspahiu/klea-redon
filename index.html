@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klea &amp; Redon · Ftesë Dasme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Pinyon+Script&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed, candlelit, formal — a black-tie wedding night
+   IDEA: an olive paper envelope sealed with a K·R wax seal; inside, a dark green letter like an engraved menu card
+   PICTURE: the real envelope photo full height; the seal cracks, the flap folds back, the letter slides out
+   COLOUR and TYPE: olive paper, forest green night, ivory ink; Mrs Saint Delafield script, Cinzel caps, Cormorant Garamond
+   LAYOUT: one object on one screen, then a single scrolling column: night timeline, dinner frame, dress code, stay, reply */
+:root{color-scheme:dark;--olive:#5b6331;--night:#16241c;--night2:#2c3b30;--ivory:#ebe5d3;--soft:#a9ae9b;--faint:rgba(235,229,211,.22);--line:rgba(235,229,211,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+html{overflow-x:hidden}
+body{background:#4c5229;color:var(--ivory);font:18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body.lock{overflow:hidden}
+.bgph{position:fixed;inset:0;overflow:hidden}
+.bgph::before{content:"";position:absolute;inset:-50px;background:url(assets/zarfi.jpg) center/cover;filter:blur(26px) brightness(.8)}
+
+/* ---------- envelope ---------- */
+.scene{position:fixed;inset:0;display:grid;place-items:center;z-index:2}
+.env{position:relative;width:min(100vw,100svh*.5625);aspect-ratio:9/16;container-type:inline-size;transform-origin:50% 62%;cursor:pointer}
+.env>div{position:absolute;inset:0}
+.inside{background:radial-gradient(circle at 50% 40%,#3f4622,#2b3017);overflow:hidden}
+.inside::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(190,200,140,.16) 1.2px,transparent 1.6px) 0 0/14px 14px,radial-gradient(circle,rgba(190,200,140,.1) 3px,transparent 3.5px) 7px 7px/14px 14px}
+.env>.letter{inset:auto;left:9%;width:82%;top:17%;height:72%;background:var(--night);box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;padding-top:9cqw;text-align:center;will-change:transform}
+.letter::before,.fly::before{content:"";position:absolute;inset:3cqw;border:1px solid var(--faint);outline:1px solid var(--faint);outline-offset:-2.2cqw;pointer-events:none}
+.letter small{font:400 2.6cqw/1 Cinzel,serif;letter-spacing:.3em;color:var(--soft)}
+.letter b{font:400 15cqw/1.15 "Mrs Saint Delafield",cursive;margin-top:3cqw;font-weight:400}
+.pocket{background:url(assets/zarfi.jpg) center/cover}
+.pocket.cut{clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.edge{pointer-events:none;opacity:0}
+.edge svg{width:100%;height:100%;display:block}
+.flap{transform-origin:50% 0;transform:perspective(1400px) rotateX(0);transform-style:preserve-3d;will-change:transform}
+.flap>div{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 57%)}
+.flap .out{background:url(assets/zarfi.jpg) center/cover}
+.flap .in{transform:rotateY(180deg);background:radial-gradient(circle at 50% 20%,#4a5228,#343b1b)}
+.flap .in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(200,210,150,.18) 1.2px,transparent 1.6px) 0 0/14px 14px}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#0e1006,#1c200b);opacity:0;pointer-events:none}
+.flap .in .shade{opacity:.6}
+.sheen{z-index:7;pointer-events:none;overflow:hidden}
+.sheen::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,235,.13) 50%,transparent);transform:skewX(-14deg);animation:sheen 7s ease-in-out 2.2s infinite}
+@keyframes sheen{0%{left:-70%}45%,100%{left:135%}}
+.seal{position:absolute;left:26.3%;top:42.1%;width:46.3%;height:29.5%;border:0;padding:0;background:none;cursor:pointer;z-index:9;animation:breathe 3.2s ease-in-out infinite}
+.seal i{position:absolute;inset:0;background:url(assets/vula.png) center/100% 100% no-repeat;filter:drop-shadow(0 1cqw 1.4cqw rgba(20,25,5,.55))}
+.seal .l{clip-path:polygon(0 0,52% 0,47% 17%,54% 33%,46% 51%,53% 68%,47% 85%,51% 100%,0 100%)}
+.seal .r{clip-path:polygon(52% 0,100% 0,100% 100%,51% 100%,47% 85%,53% 68%,46% 51%,54% 33%,47% 17%)}
+.seal:focus-visible{outline:2px solid var(--ivory);outline-offset:4px;border-radius:40%}
+@keyframes breathe{50%{transform:scale(1.03)}}
+.env.opening .seal{animation:none;pointer-events:none}
+.env .letter{z-index:1}.env .pocket{z-index:3}.env .edge{z-index:4}.env .flap{z-index:5}
+.env>.cover{inset:auto;left:0;right:0;text-align:center;z-index:8;pointer-events:none}
+.env>.cover.top{top:22.6%}
+.cover.top p{margin:0;font:400 3.9cqw/1.2 Cinzel,serif;letter-spacing:.03em;color:#f3efe2}
+.cover.top h1{margin:2.4cqw 0 0;font:400 12.2cqw/1.05 "Pinyon Script",cursive;font-weight:400;color:#f6f2e7;padding:0 4cqw}
+.cover .amp{font:italic 400 .62em/1 "Cormorant Garamond",serif;vertical-align:.12em}
+.env>.cover.bot{top:79.8%;font:400 3.3cqw/1.3 Cinzel,serif;letter-spacing:.02em;color:#f3efe2}
+.intro .cover.top p{animation:rise 1.3s .3s both}
+.intro .cover.top h1,.site.ready .hero .names{-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 58%);mask-image:linear-gradient(90deg,#000 42%,transparent 58%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:write 2.6s cubic-bezier(.4,0,.3,1) .8s both}
+.intro .cover.bot{animation:rise 1.2s 2.4s both,glow 3s 3.6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes write{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes glow{50%{opacity:.45}}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.fly{position:fixed;z-index:4;background:var(--night);box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;text-align:center;container-type:inline-size;padding-top:11cqw;overflow:hidden}
+.fly::before{inset:3.66cqw;outline-offset:-2.7cqw}
+.fly small{font:400 3.17cqw/1 Cinzel,serif;letter-spacing:.3em;color:var(--soft)}
+.fly b{font:400 18.3cqw/1.15 "Mrs Saint Delafield",cursive;margin-top:3.66cqw;font-weight:400}
+
+/* ---------- scroll animations ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease var(--d,0s),transform 1.2s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1) calc(var(--d,0s) + .25s)}
+.in [pathLength]{stroke-dashoffset:0}
+.tl::before{transform:scaleY(0);transform-origin:50% 0;transition:transform 3s cubic-bezier(.4,0,.2,1)}
+.tl.in::before{transform:none}
+.tl .dot{transform:scale(0);transition:transform .7s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + .3s)}
+.tl li.in .dot{transform:none}
+.count b.t{animation:tk .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes tk{from{opacity:0;transform:translateY(-40%)}}
+.rule{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.4,0,.2,1) .3s}
+.rule.in,.in .rule,.ready .hero .rule{transform:none}
+.lace{opacity:0;transition:opacity 1.6s ease}
+.lace.in{opacity:.85}
+.btn{position:relative;overflow:hidden}
+.btn.fill::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 4.5s ease-in-out 2s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:140%}}
+
+/* ---------- the letter (site) ---------- */
+.site{position:fixed;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;background-color:var(--night);background-image:radial-gradient(circle,rgba(235,229,211,.5) .8px,transparent 1.2px),radial-gradient(circle,rgba(235,229,211,.28) .7px,transparent 1.1px);background-size:97px 113px,61px 71px;background-position:13px 29px,40px 7px;}
+.site[hidden]{display:none}
+.sec{padding:clamp(56px,10vw,96px) 22px;text-align:center}
+.sec.alt{background-color:var(--night2)}
+.col{max-width:560px;margin:0 auto}
+.over{font:400 12.5px/1.4 Cinzel,serif;letter-spacing:.32em;color:var(--soft);margin:0}
+.scr{font:400 clamp(44px,11.5vw,72px)/1.1 "Mrs Saint Delafield",cursive;margin:8px 0 0;font-weight:400}
+.rule{width:60px;height:1px;background:var(--faint);margin:22px auto}
+.lede{color:var(--soft);font-style:italic;max-width:30em;margin:0 auto}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hero .names{font:400 clamp(44px,12.5vw,100px)/1.3 "Mrs Saint Delafield",cursive;margin:6px 0 0}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:400px;margin:30px auto 0}
+.count b{display:block;font:400 clamp(30px,8vw,42px)/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.count span{font:400 11px/1.8 Cinzel,serif;letter-spacing:.2em;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid var(--faint);background:transparent;color:var(--ivory);font:500 12.5px/1 Cinzel,serif;letter-spacing:.22em;text-decoration:none;cursor:pointer;transition:background .3s}
+.btn:hover{background:rgba(235,229,211,.08)}
+.btn.fill{background:var(--ivory);color:var(--night);border-color:var(--ivory)}
+.btn.fill:hover{background:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+/* lace divider */
+.lace{height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='46' viewBox='0 0 48 46'%3E%3Cg fill='none' stroke='%23ebe5d3' stroke-width='1.1'%3E%3Cpath d='M0 8h48M0 12h48' stroke-opacity='.55'/%3E%3Cpath d='M0 12c0 14 10 22 24 22S48 26 48 12' stroke-opacity='.8'/%3E%3Cpath d='M6 12c0 9 8 15 18 15s18-6 18-15' stroke-opacity='.5'/%3E%3Ccircle cx='24' cy='19' r='4' stroke-opacity='.8'/%3E%3Ccircle cx='24' cy='19' r='1.3' fill='%23ebe5d3'/%3E%3Cpath d='M24 34v5M21 41a3 3 0 1 0 6 0 3 3 0 1 0-6 0' stroke-opacity='.7'/%3E%3Cpath d='M10 15l4 5M38 15l-4 5M2 4h4M14 4h4M26 4h4M38 4h4' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") center top/48px 46px repeat-x;opacity:.85}
+/* timeline */
+.tl{position:relative;list-style:none;margin:44px auto 0;padding:0;max-width:520px}
+.tl::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;min-height:150px}
+.tl .dot{grid-column:2;justify-self:center;width:11px;height:11px;border-radius:50%;border:1px solid var(--ivory);background:var(--night)}
+.tl li:first-child .dot{background:var(--ivory)}
+.tl .tx{text-align:left;grid-column:3;grid-row:1}
+.tl .ill{grid-column:1;grid-row:1;justify-self:end;width:min(120px,100%);color:#d8d2bf}
+.tl li:nth-child(even) .tx{grid-column:1;text-align:right}
+.tl li:nth-child(even) .ill{grid-column:3;justify-self:start}
+.tl time{font:400 12px/1.4 Cinzel,serif;letter-spacing:.2em;color:var(--soft)}
+.tl h3{margin:2px 0 0;font:400 22px/1.2 "Cormorant Garamond",serif}
+.tl p{margin:2px 0 0;font-style:italic;color:var(--soft);font-size:15.5px;line-height:1.35}
+.ill svg{width:100%;height:auto;display:block;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+/* dinner frame */
+.frame{position:relative;max-width:360px;margin:72px auto 0;padding:54px 36px 46px;border:1px solid rgba(235,229,211,.45);outline:1px solid rgba(235,229,211,.25);outline-offset:-9px}
+.frame .c{position:absolute;width:46px;height:46px;color:#e5dfcb}
+.frame .c svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2}
+.frame .tl_{top:-12px;left:-12px}.frame .tr{top:-12px;right:-12px;transform:scaleX(-1)}.frame .bl{bottom:-12px;left:-12px;transform:scaleY(-1)}.frame .br{bottom:-12px;right:-12px;transform:scale(-1)}
+.bow{position:absolute;top:-44px;left:50%;width:130px;translate:-50% 0;color:#efe9d8;background:var(--night2);padding:0 8px}
+.bow svg{width:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.menu dt{font:400 11.5px/1.4 Cinzel,serif;letter-spacing:.28em;color:var(--soft);margin-top:20px}
+.menu dt:first-child{margin-top:0}
+.menu dd{margin:4px 0 0;font-size:19px;line-height:1.35}
+.menu dd em{display:block;font-size:15px;color:var(--soft)}
+/* dress */
+.formal{font:400 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.32em;margin:6px 0 0;padding-left:.32em}
+.dress{display:grid;gap:14px;max-width:460px;margin:30px auto 0;text-align:left}
+.dress div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.dress b{font:400 11.5px/1.9 Cinzel,serif;letter-spacing:.22em;color:var(--soft);font-weight:400}
+.dress p{margin:0;font-style:italic}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none;font:400 11px/1 Cinzel,serif;letter-spacing:.2em;color:var(--soft)}
+.dots li{display:flex;align-items:center;gap:7px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(235,229,211,.4)}
+/* stay */
+.stay{list-style:none;margin:36px auto 0;padding:0;max-width:500px;text-align:left}
+.stay li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;padding:26px 0;border-top:1px solid var(--line)}
+.stay li:last-child{border-bottom:1px solid var(--line)}
+.stay .n{font:400 11px/2.6 Cinzel,serif;color:var(--soft);letter-spacing:.1em}
+.stay h3{margin:0;font:400 27px/1.2 "Cormorant Garamond",serif}
+.stay .pr{font-size:21px;margin:4px 0 6px}
+.stay p{margin:0;color:var(--soft);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{font:400 10.5px/1 Cinzel,serif;letter-spacing:.18em;padding:8px 10px;border:1px solid var(--line);color:var(--soft)}
+.tags span.k{background:#0f1a13;color:var(--ivory);border-color:var(--faint)}
+.map{margin-top:18px}
+/* rsvp */
+form{display:grid;gap:18px;max-width:440px;margin:34px auto 0;text-align:left}
+label{display:grid;gap:7px;font:400 11.5px/1.4 Cinzel,serif;letter-spacing:.2em;color:var(--soft)}
+input,select,textarea{font:17px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:0;color:var(--ivory);background:rgba(10,20,14,.55);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:48px;width:100%}
+input::placeholder,textarea::placeholder{color:rgba(235,229,211,.4)}
+select option{background:var(--night);color:var(--ivory)}
+textarea{min-height:90px;resize:vertical}
+.ch{display:flex;flex-wrap:wrap;gap:10px}
+.ch label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1px solid var(--line);font:400 17px/1 "Cormorant Garamond",serif;letter-spacing:0;color:var(--ivory);cursor:pointer}
+.ch input{min-height:0;width:17px;height:17px;accent-color:#d8d2bf}
+.err{color:#e6b8a8;font-style:italic;margin:0;min-height:1.4em}
+.done{display:none;max-width:440px;margin:30px auto 0}
+.done.on{display:block}
+.done pre{white-space:pre-wrap;text-align:left;font:17px/1.5 "Cormorant Garamond",serif;background:rgba(10,20,14,.55);border:1px solid var(--line);padding:16px;margin:16px 0}
+footer.sec{padding-bottom:110px}
+.tools{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:14px;z-index:6;display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .6s}
+.tools.on{opacity:1;pointer-events:auto}
+.tools a,.tools button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--faint);background:rgba(22,36,28,.85);color:var(--ivory);cursor:pointer;backdrop-filter:blur(6px)}
+.tools svg{width:19px;height:19px}
+@media (max-width:560px){
+.sec{padding-left:18px;padding-right:18px}
+.over{letter-spacing:.2em;font-size:11.5px}
+.tl{margin-top:34px}
+.tl::before{left:13px}
+.tl li,.tl li:nth-child(even){grid-template-columns:28px minmax(0,1fr) 68px;gap:0 12px;min-height:112px}
+.tl .dot{grid-column:1;grid-row:1}
+.tl .tx,.tl li:nth-child(even) .tx{grid-column:2;grid-row:1;text-align:left}
+.tl .ill,.tl li:nth-child(even) .ill{grid-column:3;grid-row:1;justify-self:end;width:68px}
+.tl h3{font-size:20px}
+.count{gap:2px}.count span{letter-spacing:.12em;font-size:10px}
+.acts .btn{flex:1 1 100%;max-width:320px}
+footer.sec{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}.rv{opacity:1;transform:none}[pathLength]{stroke-dashoffset:0}.tl::before,.tl .dot,.rule{transform:none}.lace{opacity:.85}}
+</style>
+</head>
+<body class="lock">
+<div class="bgph"></div>
+
+<!-- ============ ENVELOPE ============ -->
+<div class="scene" id="scene">
+  <div class="env intro" id="env">
+    <div class="inside"></div>
+    <div class="letter" id="letter"><small>12 · 06 · 2027</small><b>Klea &amp; Redon</b></div>
+    <div class="pocket" id="pocket"></div>
+    <div class="edge" id="edge"><svg viewBox="0 0 900 1600" preserveAspectRatio="none" aria-hidden="true">
+      <defs><filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <path d="M0 6L450 918 900 6" fill="none" stroke="rgba(25,28,8,.45)" stroke-width="9" filter="url(#sh)" transform="translate(0 7)"/>
+    </svg></div>
+    <div class="flap" id="flap"><div class="out"><div class="shade" id="shOut"></div></div><div class="in"><div class="shade" id="shIn"></div></div></div>
+    <div class="sheen" id="sheen"></div>
+    <div class="cover top"><p>Po Martohemi!</p><h1>Klea <span class="amp">&amp;</span> Redon</h1></div>
+    <div class="cover bot">prekni ftesën për ta hapur</div>
+    <button class="seal" id="seal" aria-label="Hap ftesën"><i class="l" id="sl"></i><i class="r" id="sr"></i></button>
+  </div>
+</div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<div class="tools" id="tools">
+  <a id="waTop" href="#" target="_blank" rel="noopener" aria-label="Shpërndaje në WhatsApp" title="Shpërndaje në WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+  <button id="close" aria-label="Kthe letrën në zarf" title="Kthe në zarf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 7l9 7 9-7"/></svg></button>
+</div>
+
+<!-- ============ LETTER ============ -->
+<div class="site" id="site" hidden>
+ <div class="wrap">
+  <section class="sec hero">
+    <div class="col">
+      <p class="over">E SHTUNË · 12 QERSHOR 2027</p>
+      <div class="names">Klea &amp; Redon</div>
+      <div class="rule"></div>
+      <p class="lede">Me bekimin e prindërve tanë, familjet Dervishi dhe Leka kanë kënaqësinë t'ju ftojnë të ndani me ne natën më të bukur të jetës sonë, buzë Liqenit të Ohrit.</p>
+      <div class="count" aria-label="Numërimi mbrapsht deri në dasmë">
+        <div><b id="cd">–</b><span>DITË</span></div>
+        <div><b id="ch">–</b><span>ORË</span></div>
+        <div><b id="cm">–</b><span>MINUTA</span></div>
+        <div><b id="cs">–</b><span>SEKONDA</span></div>
+      </div>
+      <div class="acts">
+        <a class="btn fill" href="#rsvp" id="toRsvp">KONFIRMONI</a>
+        <a class="btn wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>SHPËRNDAJE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="col">
+      <p class="over">E SHTUNË, 12 QERSHOR</p>
+      <h2 class="scr">Mbrëmja</h2>
+      <div class="rule"></div>
+      <ol class="tl">
+        <li><span class="dot"></span><div class="tx"><time>17:30</time><h3>Kurorëzimi</h3><p>Në pavijonin e kopshtit · dyert mbyllen në 17:25</p></div>
+          <div class="ill"><svg viewBox="0 0 120 110"><path d="M60 8c-6 6-10 8-24 16h48C70 16 66 14 60 8z"/><path d="M60 3v5M36 24v6h48v-6"/><path d="M38 30h44v8H38z"/><path d="M40 38v52M80 38v52M53 38v52M67 38v52"/><path d="M47 52a13 13 0 0 1 26 0v38H47z"/><path d="M60 39v51M47 66h26"/><path d="M30 90h60v6H30zM24 96h72"/><path d="M28 90c-4-10 0-20-6-24 8 0 10 12 8 24M92 90c4-10 0-20 6-24-8 0-10 12-8 24"/><circle cx="22" cy="62" r="5"/><circle cx="98" cy="62" r="5"/></svg></div></li>
+        <li><span class="dot"></span><div class="tx"><time>19:00</time><h3>Koktej &amp; verë e ngrohtë</h3><p>Në tarracë, nën dritat e liqenit</p></div>
+          <div class="ill"><svg viewBox="0 0 120 110"><path d="M28 30h52c0 16-12 26-26 26S28 46 28 30z"/><path d="M33 38c8 4 34 4 42 0"/><path d="M54 56v34M40 94c4-4 24-4 28 0z"/><path d="M76 26c6-8 14-14 22-16M82 22l6 4M86 18l6 4M90 15l6 3M80 18l2-6M86 14l1-6"/><circle cx="44" cy="22" r="5"/><path d="M44 17c2-4 6-5 8-3"/></svg></div></li>
+        <li><span class="dot"></span><div class="tx"><time>22:00</time><h3>Vallja e parë</h3><p>Pastaj, pista është e juaja</p></div>
+          <div class="ill"><svg viewBox="0 0 120 110"><path d="M60 4v20M56 24h8v5h-8z"/><circle cx="60" cy="62" r="32"/><path d="M28 62h64M32 46h56M32 78h56M40 34h40M40 90h40"/><path d="M60 30c-12 8-12 56 0 64M60 30c12 8 12 56 0 64M48 32c-18 10-18 50 0 60M72 32c18 10 18 50 0 60"/><path d="M98 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 84l1.5 4 4 1.5-4 1.5L18 95l-1.5-4-4-1.5 4-1.5z"/></svg></div></li>
+        <li><span class="dot"></span><div class="tx"><time>00:00</time><h3>Dolli e mesnatës</h3><p>Ngremë gotat së bashku për çiftin</p></div>
+          <div class="ill"><svg viewBox="0 0 120 110"><path d="M30 30l18-6 8 24c2 8-4 14-12 14S30 54 30 46z" transform="rotate(-12 44 44)"/><path d="M42 62l-4 30M30 94h16"/><path d="M90 30l-18-6-8 24c-2 8 4 14 12 14s12-8 12-16z" transform="rotate(12 76 44)"/><path d="M80 62l4 30M76 94h16"/><path d="M60 8v8M52 12l4 5M68 12l-4 5"/><path d="M92 14a6 6 0 1 0 8 8 7 7 0 0 1-8-8z"/></svg></div></li>
+        <li><span class="dot"></span><div class="tx"><time>02:00</time><h3>Valsi i fundit</h3><p>Makinat presin para hyrjes kryesore</p></div>
+          <div class="ill"><svg viewBox="0 0 120 110"><circle cx="60" cy="62" r="30"/><circle cx="60" cy="62" r="25"/><path d="M60 14v10M54 14h12M56 20a4 4 0 0 1 8 0"/><path d="M60 62V44M60 62l12 7"/><path d="M60 40v3M60 81v3M38 62h3M79 62h3"/><path d="M90 48c8-4 14 2 18-6"/></svg></div></li>
+      </ol>
+      <p class="lede" style="margin-top:30px;font-size:16px">Shëtitja nga pavijoni deri te salla zgjat dy minuta, përgjatë bregut. Merrni me vete një shall për freskinë e liqenit.</p>
+    </div>
+  </section>
+
+    <div class="lace" aria-hidden="true"></div>
+
+  <section class="sec alt">
+    <div class="col">
+      <h2 class="scr">Kodi i veshjes</h2>
+      <div class="rule"></div>
+      <p class="formal">Formale</p>
+    </div>
+  </section>
+
+    <section class="sec">
+    <div class="col">
+      <h2 class="scr">Vendi</h2>
+      <div class="rule"></div>
+      <p style="font-size:24px;margin:0">Vila Lindëza</p>
+      <p class="lede">Rruga e Liqenit, Tushemisht · Pogradec</p>
+      <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Tushemisht%2C+Pogradec" target="_blank" rel="noopener">SHIHNI HARTËN ↗</a>
+    </div>
+  </section>
+
+  <div class="lace" aria-hidden="true"></div>
+
+  <section class="sec alt" id="rsvp">
+    <div class="col">
+      <h2 class="scr">Konfirmimi</h2>
+      <p class="over" style="margin-top:10px">JU LUTEMI DERI MË 1 MAJ 2027</p>
+      <form id="form" novalidate>
+        <label>EMRI DHE MBIEMRI<input id="fn" autocomplete="name" placeholder="p.sh. Drita Berisha"></label>
+        <div><label style="margin-bottom:7px">DO TË VINI?</label>
+          <div class="ch">
+            <label><input type="radio" name="po" value="po" checked> Po, me gëzim</label>
+            <label><input type="radio" name="po" value="jo"> Fatkeqësisht jo</label>
+          </div></div>
+        <label>NUMRI I PERSONAVE<select id="nr"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label>NJË URIM PËR ÇIFTIN<textarea id="msg" placeholder="Shkruani urimin tuaj…"></textarea></label>
+        <p class="err" id="err" aria-live="polite"></p>
+        <button class="btn fill" type="submit">KONFIRMO PJESËMARRJEN</button>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <p class="scr" style="font-size:56px;margin:0">Faleminderit!</p>
+        <p class="lede">Dërgojuani konfirmimin Klesë dhe Redonit në WhatsApp:</p>
+        <pre id="out"></pre>
+        <div class="acts" style="margin-top:0">
+          <a class="btn fill" id="waSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>DËRGO NË WHATSAPP</a>
+          <button class="btn" id="edit" type="button">NDRYSHO</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sec">
+    <div class="col">
+      <div class="names scr" style="font-size:clamp(60px,16vw,90px)">Klea &amp; Redon</div>
+      <p class="lede">Mezi presim t'ju shohim · 12 · 06 · 2027</p>
+      <div class="acts">
+        <a class="btn fill wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>SHPËRNDAJE NË WHATSAPP</a>
+        <button class="btn" id="close2" type="button">KTHE NË ZARF</button>
+      </div>
+    </div>
+  </footer>
+ </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></symbol>
+</defs></svg>
+
+<script>
+{
+// ---- settings: change these ----
+const INVITE_URL = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://claude.ai/artifact/KQ9H37MRttGen3BXgc4Dni';  // the link guests open
+const COUPLE_WHATSAPP = '';   // the couple's number for confirmations, e.g. '355691234567' (empty = guest picks a contact)
+const WEDDING = new Date(2027, 5, 12, 17, 30, 0);
+
+const $ = id => document.getElementById(id);
+const env = $('env'), scene = $('scene'), site = $('site'), letter = $('letter'), tools = $('tools');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+const wa = (text, num) => `https://wa.me/${num || ''}?text=${encodeURIComponent(text)}`;
+
+const shareText = `Jeni të ftuar në dasmën e Klesë dhe Redonit\nE shtunë, 12 qershor 2027 · Vila Lindëza, Pogradec\nHapni ftesën: ${INVITE_URL}`;
+for (const a of document.querySelectorAll('.wa, #waTop')) a.href = wa(shareText);
+
+// ---------- white petals ----------
+const cv = $('petals'), ctx = cv.getContext('2d');
+let CW = 0, CH = 0, DPR = 1;
+function fit(){ DPR = Math.min(2, devicePixelRatio || 1); CW = innerWidth; CH = innerHeight; cv.width = CW * DPR; cv.height = CH * DPR; }
+fit(); addEventListener('resize', fit);
+const sprites = ['#ffffff', '#fbf8f1', '#fbf3f0'].map(tint => {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 80;
+  const g = c.getContext('2d');
+  const p = new Path2D('M32 77C6 62 2 24 19 9c6-5 11 0 13 5 2-5 7-10 13-5 17 15 13 53-13 68z');
+  const gr = g.createRadialGradient(28, 34, 3, 32, 42, 44);
+  gr.addColorStop(0, '#ffffff'); gr.addColorStop(.55, tint); gr.addColorStop(1, '#ddd7c7');
+  g.fillStyle = gr; g.fill(p);
+  g.strokeStyle = 'rgba(190,184,165,.35)'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(32, 70); g.quadraticCurveTo(30, 44, 32, 18); g.stroke();
+  return c;
+});
+const P = [];
+let rain = 0, last = 0, running = false, spawnAcc = 0;
+const rnd = (a, b) => a + Math.random() * (b - a);
+function petal(x, y, vx, vy, big){
+  P.push({x, y, vx, vy, r: rnd(0, 6.3), vr: rnd(-2.4, 2.4), f: rnd(0, 6.3), vf: rnd(2, 5.5), s: rnd(12, big ? 26 : 20), ph: rnd(0, 6.3), fs: rnd(.8, 1.8), sp: sprites[Math.random() * 3 | 0], a: rnd(.82, 1)});
+}
+function burst(x, y, n, spread, pow){
+  if (reduce) return;
+  for (let k = 0; k < n; k++){
+    const ang = -Math.PI / 2 + rnd(-spread, spread), v = rnd(pow * .35, pow);
+    petal(x + rnd(-20, 20), y + rnd(-14, 14), Math.cos(ang) * v, Math.sin(ang) * v, true);
+  }
+  go();
+}
+function go(){ if (!running){ running = true; last = performance.now(); requestAnimationFrame(frame); } }
+function frame(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (rain > 0){ spawnAcc += rain * dt; while (spawnAcc >= 1){ spawnAcc--; petal(rnd(-20, CW + 20), -30, rnd(-20, 20), rnd(30, 70)); } }
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, CW, CH);
+  const t = now / 1000;
+  for (let k = P.length - 1; k >= 0; k--){
+    const q = P[k];
+    q.vy += 240 * dt;                                   // gravity
+    q.vx += Math.sin(t * q.fs + q.ph) * 70 * dt;          // flutter
+    q.vx -= q.vx * 1.6 * dt; q.vy -= q.vy * 3.4 * dt;    // air drag
+    q.x += q.vx * dt; q.y += q.vy * dt; q.r += q.vr * dt; q.f += q.vf * dt;
+    if (q.y > CH + 40 || q.x < -80 || q.x > CW + 80){ P.splice(k, 1); continue; }
+    ctx.save(); ctx.globalAlpha = q.a; ctx.translate(q.x, q.y); ctx.rotate(q.r);
+    ctx.scale(1, .3 + .7 * Math.abs(Math.cos(q.f)));
+    ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
+    ctx.drawImage(q.sp, -q.s / 2, -q.s * .62, q.s, q.s * 1.25);
+    ctx.restore();
+  }
+  if (P.length || rain > 0) requestAnimationFrame(frame);
+  else { running = false; ctx.clearRect(0, 0, CW, CH); }
+}
+
+// ---------- opening the envelope ----------
+let busy = false, open = false, anims = [], fly = null;
+const A = (el, kf, o) => { const a = el.animate(kf, Object.assign({fill: 'forwards'}, o)); anims.push(a); return a; };
+const P3 = d => `perspective(1400px) rotateX(${d}deg)`;
+async function openEnv(){
+  if (busy || open) return; busy = true;
+  env.classList.add('opening');
+  if (reduce){ showSite(); return; }
+  const seal = $('seal'), sr = seal.getBoundingClientRect();
+  // 1. the seal trembles, then cracks in two
+  await A(seal, [{transform: 'none'}, {transform: 'rotate(-4deg) scale(1.04)'}, {transform: 'rotate(3.5deg) scale(1.05)'}, {transform: 'rotate(-2deg) scale(1.03)'}, {transform: 'rotate(1deg) scale(1.02)'}, {transform: 'none'}], {duration: 520, easing: 'ease-in-out'}).finished;
+  burst(sr.left + sr.width / 2, sr.top + sr.height / 2, 55, 1.3, 740);
+  A($('sl'), [{transform: 'none', opacity: 1}, {transform: 'translate(-9%,3%) rotate(-7deg)', opacity: 1, offset: .2}, {transform: 'translate(-34%,150%) rotate(-42deg)', opacity: 0}], {duration: 1200, easing: 'cubic-bezier(.45,0,.8,.5)'});
+  A($('sr'), [{transform: 'none', opacity: 1}, {transform: 'translate(9%,4%) rotate(6deg)', opacity: 1, offset: .2}, {transform: 'translate(36%,145%) rotate(38deg)', opacity: 0}], {duration: 1250, easing: 'cubic-bezier(.45,0,.8,.5)'});
+  for (const c of env.querySelectorAll('.cover, .sheen')) A(c, [{opacity: getComputedStyle(c).opacity}, {opacity: 0}], {duration: 450});
+  $('pocket').classList.add('cut');
+  A($('edge'), [{opacity: 0}, {opacity: 1}], {duration: 400});
+  await wait(200);
+  // 2. the envelope settles back so there is room above it
+  A(env, [{transform: 'none'}, {transform: 'translateY(15%) scale(.6)'}], {duration: 1500, easing: 'cubic-bezier(.65,0,.35,1)'});
+  await wait(700);
+  // 3. the flap lifts slightly, then folds all the way back
+  const flapA = A($('flap'), [{transform: P3(0)}, {transform: P3(10), offset: .14}, {transform: P3(180)}], {duration: 1600, easing: 'cubic-bezier(.42,0,.22,1)'});
+  A($('shOut'), [{opacity: 0}, {opacity: .55, offset: .55}, {opacity: .55}], {duration: 1600, easing: 'ease-in'});
+  A($('shIn'), [{opacity: .6}, {opacity: .6, offset: .45}, {opacity: 0}], {duration: 1600, easing: 'ease-out'});
+  A($('edge'), [{opacity: 1}, {opacity: .3}], {duration: 1600});
+  setTimeout(() => { $('flap').style.zIndex = 0; letter.style.zIndex = 2; }, 820);
+  await flapA.finished;
+  // 4. the letter glides up out of the pocket
+  const slide = A(letter, [{transform: 'none'}, {transform: 'translateY(-58%)'}], {duration: 1700, easing: 'cubic-bezier(.33,0,.12,1)'});
+  setTimeout(() => { const r = env.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .2, 36, 1.1, 520); rain = 4; go(); }, 500);
+  await slide.finished;
+  // 5. the letter comes forward and fills the screen
+  const r = letter.getBoundingClientRect();
+  fly = document.createElement('div'); fly.className = 'fly'; fly.innerHTML = letter.innerHTML;
+  Object.assign(fly.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+  document.body.appendChild(fly);
+  letter.style.visibility = 'hidden';
+  A(scene, [{opacity: 1}, {opacity: 0}], {duration: 900, easing: 'ease-in'});
+  for (const c of fly.children) c.animate([{opacity: 1}, {opacity: 0}], {duration: 550, fill: 'forwards'});
+  await fly.animate([
+    {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'},
+    {left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px'}
+  ], {duration: 1100, easing: 'cubic-bezier(.65,0,.3,1)', fill: 'forwards'}).finished;
+  showSite();
+}
+function showSite(){
+  site.hidden = false; site.scrollTop = 0;
+  site.classList.remove('ready'); void site.offsetWidth; site.classList.add('ready');
+  site.animate([{opacity: 0}, {opacity: 1}], {duration: reduce ? 0 : 700, easing: 'ease-out'}).finished.then(() => { if (fly){ fly.remove(); fly = null; } });
+  scene.style.visibility = 'hidden';
+  document.body.classList.remove('lock');
+  tools.classList.add('on');
+  setTimeout(() => { if (open) rain = .6; }, 3500); setTimeout(() => { rain = 0; }, 13000);
+  open = true; busy = false;
+}
+async function closeEnv(){
+  if (busy || !open) return; busy = true;
+  tools.classList.remove('on'); rain = 0;
+  await site.animate([{opacity: 1}, {opacity: 0}], {duration: reduce ? 0 : 500}).finished;
+  site.hidden = true;
+  for (const a of anims) a.cancel(); anims = [];
+  $('flap').style.zIndex = ''; letter.style.zIndex = ''; letter.style.visibility = ''; $('pocket').classList.remove('cut');
+  env.classList.remove('opening', 'intro'); void env.offsetWidth; env.classList.add('intro');
+  scene.style.visibility = '';
+  document.body.classList.add('lock');
+  scene.animate([{opacity: 0}, {opacity: 1}], {duration: reduce ? 0 : 700});
+  open = false; busy = false;
+}
+$('seal').addEventListener('click', e => { e.stopPropagation(); openEnv(); });
+env.addEventListener('click', openEnv);
+$('close').addEventListener('click', closeEnv);
+$('close2').addEventListener('click', closeEnv);
+
+// ---------- reveal on scroll ----------
+const groups = ['.sec .col > *', '.tl li', '.stay li', '.dress > div', '.menu dt, .menu dd', '.dots li', '.count > div'];
+for (const sel of groups){
+  const seen = new Map();
+  for (const el of site.querySelectorAll(sel)){
+    if (el.closest('.hero') && !el.matches('.count > div')) continue;
+    const parent = el.parentElement, n = seen.get(parent) || 0; seen.set(parent, n + 1);
+    el.classList.add('rv'); el.style.setProperty('--d', Math.min(n, 6) * .12 + 's');
+  }
+}
+for (const svg of site.querySelectorAll('.ill svg, .bow svg, .frame .c svg'))
+  for (const sh of svg.querySelectorAll('path, circle, rect')) sh.setAttribute('pathLength', '1');
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }, {threshold: .15, rootMargin: '0px 0px -6% 0px'});
+for (const el of site.querySelectorAll('.rv, .tl, .lace, .rule')) io.observe(el);
+
+$('toRsvp').addEventListener('click', e => { e.preventDefault(); $('rsvp').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
+
+// countdown
+function setN(id, v){ const el = $(id); v = String(v); if (el.textContent === v) return; el.textContent = v; el.classList.remove('t'); void el.offsetWidth; el.classList.add('t'); }
+function tick(){
+  let s = Math.max(0, Math.floor((WEDDING - new Date()) / 1000));
+  setN('cd', Math.floor(s / 86400)); s %= 86400;
+  setN('ch', String(Math.floor(s / 3600)).padStart(2, '0')); s %= 3600;
+  setN('cm', String(Math.floor(s / 60)).padStart(2, '0'));
+  setN('cs', String(s % 60).padStart(2, '0'));
+}
+tick(); setInterval(tick, 1000);
+
+// confirmation -> WhatsApp
+const form = $('form');
+try { const d = JSON.parse(localStorage.getItem('kr-rsvp') || 'null'); if (d){ $('fn').value = d.fn || ''; $('nr').value = d.nr || '2'; $('msg').value = d.msg || ''; } } catch(e){}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const fn = $('fn').value.trim();
+  if (!fn){ $('err').textContent = 'Ju lutemi shkruani emrin tuaj.'; $('fn').focus(); return; }
+  $('err').textContent = '';
+  const po = form.querySelector('input[name=po]:checked').value === 'po';
+  const nr = $('nr').value, msg = $('msg').value.trim();
+  try { localStorage.setItem('kr-rsvp', JSON.stringify({fn, nr, msg})); } catch(e){}
+  let t = po
+    ? `Përshëndetje Klea & Redon! Unë, ${fn}, konfirmoj pjesëmarrjen në dasmën tuaj më 12 qershor 2027.\nPersona: ${nr}`
+    : `Përshëndetje Klea & Redon! Unë, ${fn}, fatkeqësisht nuk do të mund të vij në dasmën tuaj më 12 qershor 2027. Ju uroj gjithë të mirat!`;
+  if (msg) t += `\n\n„${msg}”`;
+  $('out').textContent = t;
+  $('waSend').href = wa(t, COUPLE_WHATSAPP);
+  form.style.display = 'none'; $('done').classList.add('on');
+});
+$('edit').addEventListener('click', () => { $('done').classList.remove('on'); form.style.display = ''; });
+}
+</script>
+</body>
+</html>
